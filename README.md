@@ -1,9 +1,13 @@
 # Scouting LaLiga 2025/26
 
-Panel de scouting en Power BI de los 561 jugadores de campo de LaLiga 2025/26: cada jugador comparado con los de
-su puesto, en percentiles calculados sobre un modelo de datos propio y comprobable.
+Panel de scouting de los 561 jugadores de campo de LaLiga 2025/26, en Power BI y en Tableau: cada jugador
+comparado con los de su puesto, en percentiles calculados sobre un modelo de datos propio y comprobable.
 
-## El panel
+- **Power BI:** cuatro páginas (Buscador, Ficha, Comparación y Método), en `powerbi/`.
+- **Tableau:** un explorador de perfiles que cruza dos métricas cualesquiera, publicado en
+  [Tableau Public](https://public.tableau.com/app/profile/david.palacios.peinado/viz/explorador/Exploradordeperfiles).
+
+## El panel de Power BI
 
 ![Buscador](images/powerbi/01_buscador.png)
 
@@ -34,18 +38,7 @@ TFM: Llorente, Valjent y Raíllo.
 cubre (los porteros, los 28 sin posición confirmada, los 5 sin eventos, la muestra corta de mediapunta) y de
 dónde sale cada número, porque saber dónde acaba el dato es lo que permite fiarse de lo que sí está.
 
-## Cómo abrirlo
-
-1. Clona el repositorio y abre `powerbi/scouting-laliga-2526.pbip` con Power BI Desktop (Windows).
-2. Pulsa **Inicio → Actualizar**. El modelo lee los CSV de `data/modelo/` directamente de este repositorio en
-   GitHub, así que necesita conexión; la caché local de Power BI no se versiona y, sin actualizar, puede enseñar
-   datos de una versión anterior.
-
-Las cuatro páginas se generan con los scripts de `powerbi/` (`generar_buscador.py`, `generar_ficha.py`,
-`generar_comparacion.py` y `generar_metodo.py`), con Power BI cerrado. Si se guarda desde Power BI, hay que llevar
-a los scripts lo que haya cambiado antes de volver a ejecutarlos.
-
-### Panel de Tableau
+## El panel de Tableau
 
 [![Explorador de perfiles](images/tableau/explorador.png)](https://public.tableau.com/app/profile/david.palacios.peinado/viz/explorador/Exploradordeperfiles)
 
@@ -53,9 +46,10 @@ a los scripts lo que haya cambiado antes de volver a ejecutarlos.
 
 Explorador de perfiles. Enfrenta dos métricas cualesquiera de las 21 del
 modelo, elegidas con dos parámetros, sobre los 368 jugadores con percentil
-fiable: 600 minutos o más y un puesto con grupo de comparación. Las líneas discontinuas son las medianas del puesto, calculadas con un
-LOD fijo por posición: cambian al cambiar de puesto, pero no al filtrar por
-otra cosa, porque son el grupo contra el que se midió el percentil.
+fiable: 600 minutos o más y un puesto con grupo de comparación. Las líneas
+discontinuas son las medianas del puesto, calculadas con un LOD fijo por
+posición: cambian al cambiar de puesto, pero no al filtrar por otra cosa,
+porque son el grupo contra el que se midió el percentil.
 
 El color dice en qué cuadrante cae cada jugador: rojo si supera la mediana de
 su puesto en las dos métricas, ámbar o azul si solo en una, gris si en
@@ -73,8 +67,28 @@ plana no hace falta montar relaciones; los nombres de columna ya son los que se 
 
 Tableau Public no se conecta a un CSV por url: el fichero se carga desde el disco y se empaqueta al publicar. Por
 eso está versionado aquí, porque es el dato de origen del panel publicado. Lo genera
-`notebooks/09_tabla_tableau.ipynb` a partir de `data/modelo/`, junto con `tableau/campos_calculados.md`: los
-parámetros de los ejes, los campos de valor y percentil, las medianas y el cuadrante, listos para pegar.
+`notebooks/09_tabla_tableau.ipynb` a partir de `data/modelo/`, junto con `tableau/campos_calculados.md`, que
+recoge los parámetros y los campos calculados del panel publicado: valor y percentil de cada eje, las medianas, el
+cuadrante y el puesto en el ranking.
+
+## Cómo abrirlo
+
+**Power BI.**
+
+1. Clona el repositorio y abre `powerbi/scouting-laliga-2526.pbip` con Power BI Desktop (Windows).
+2. Pulsa **Inicio → Actualizar**. El modelo lee los CSV de `data/modelo/` directamente de este repositorio en
+   GitHub, así que necesita conexión; la caché local de Power BI no se versiona y, sin actualizar, puede enseñar
+   datos de una versión anterior.
+
+Las cuatro páginas se generan con los scripts de `powerbi/` (`generar_buscador.py`, `generar_ficha.py`,
+`generar_comparacion.py` y `generar_metodo.py`), con Power BI cerrado. Si se guarda desde Power BI, hay que llevar
+a los scripts lo que haya cambiado antes de volver a ejecutarlos.
+
+**Tableau.** El panel se ve en
+[Tableau Public](https://public.tableau.com/app/profile/david.palacios.peinado/viz/explorador/Exploradordeperfiles).
+Para abrirlo en local, `tableau/explorador.twbx` lleva los datos dentro y se abre en cualquier ordenador con Tableau Desktop o Tableau
+Public. `tableau/explorador.twb` es el mismo libro en texto, para ver los cambios en git; lee
+`tableau/datos_tableau.csv` y, en otro ordenador, pide localizar ese fichero al abrirlo.
 
 Es un proyecto separado de mi TFM sobre el descenso del RCD Mallorca
 ([analisis-mallorca-2025-26](https://github.com/dpalacios-data/analisis-mallorca-2025-26)), del que reutiliza los
@@ -90,14 +104,12 @@ datos ya procesados. El TFM no se modifica.
 | **Eventos Opta de WhoScored** | Alineaciones con el identificador de cada jugador, y acciones del partido con su resultado: entradas intentadas y exitosas, intercepciones, despejes, pases bloqueados, duelos aéreos disputados y ganados, centros y toques en el área |
 | **Fichero propio de posiciones** | La posición de 637 jugadores, asignada a mano y validada en el TFM contra las alineaciones de WhoScored |
 
-En el TFM también usé FBref, pero ninguna columna de este modelo sale de FBref.
-
 Además: **Transfermarkt** (edad, altura, pie, nacionalidad, valor de mercado estimado y retrato) y **Wikipedia**
 (colores de la equipación local). Ver [Escudos, retratos y colores](#escudos-retratos-y-colores).
 
 En el TFM también usé FBref, pero ninguna columna de este modelo sale de FBref.
 
-## Método
+## Modelo de datos y percentiles
 
 ```
 dim_equipo ──┐                 ┌── hechos_jugador
@@ -187,14 +199,15 @@ confirmaron a mano. Cada cruce está en `data/mapa_nombres.csv`, con el nombre d
   Carlos Benavídez, Yago Alonso, Adam El Mokhtari, Sergio Lozano y Rubén Iranzo. Todos tienen menos de 600
   minutos. Sus métricas de Opta están vacías, nunca a cero.
 - **28 jugadores sin posición confirmada**, en el grupo `sin_confirmar`, sin percentil (ver arriba).
-- **Mediapunta tiene solo 28 jugadores de referencia.** El modelo lo marca con `muestra_reducida` y el panel lo
-  avisa.
+- **Mediapunta tiene solo 28 jugadores de referencia.** El modelo lo marca con `muestra_reducida` y la página
+  Método del panel lo dice.
 - **Sin fecha de fin de contrato:** la única fuente disponible es de la temporada siguiente.
 - **Sin Segunda División:** WhoScored no publica sus eventos.
-- Las imágenes de Tableau (retratos y escudos) se dibujan en la tabla del
-  ranking, pero no en la información emergente: ahí Tableau muestra la url
-  como texto. El tooltip del gráfico va solo con texto por eso.
-
+- **Imágenes en Tableau:** los retratos y los escudos se dibujan en la tabla del ranking, pero no en la
+  información emergente, donde Tableau muestra la url como texto. Por eso el tooltip del gráfico va solo con
+  texto.
+- **El Buscador de Power BI filtra por puesto, equipo, edad, minutos y muestra**, no por el percentil de una
+  métrica: para cruzar dos métricas está el panel de Tableau.
 ## Escudos, retratos y colores
 
 **Escudos.** Los 20 están en `images/escudos/`, con el nombre de fichero que usa `dim_equipo.escudo`: PNG con
@@ -279,6 +292,7 @@ fiable (47,3 %). Con menos de la mitad de cobertura se cambió de fuente.
   local (`data/cache_wikidata.json`, unos 8 MB) que no se versiona.
 - **Los scripts de `powerbi/`** se ejecutan desde el repositorio: escriben las páginas del informe, las medidas
   del modelo y la imagen de la página Método; no leen datos.
+- **El cuaderno 09** regenera `tableau/datos_tableau.csv` y `tableau/campos_calculados.md` desde `data/modelo/`.
 
 Los ficheros de origen se copiaron del TFM sin modificarlos. La tabla muestra los 16 primeros caracteres del
 SHA-256 de cada uno; los completos están en `data/origen/SHA256SUMS`, y se comprueban con:
@@ -304,13 +318,13 @@ cd data/origen && sha256sum -c SHA256SUMS
 |---|---|---|
 | `notebooks/00_cruces_nombres.ipynb` | Decide qué jugador es quién en cada fuente. Todas las decisiones de cruce están escritas como listas en el cuaderno. Genera los ficheros de `data/` | **no**: necesita los eventos de WhoScored, que no están versionados |
 | `notebooks/01_modelo_datos.ipynb` | Construye el modelo de `data/modelo/`, imprime el cuadre y ejecuta las comprobaciones de calidad | sí |
+| `notebooks/02_auditoria_cruce_eventos.ipynb` | Comprueba que el cruce por identificador reproduce las cifras de eventos publicadas en el TFM: 462 de 464 jugadores son idénticos. Identifica los dos que cambian (dos homónimos que el TFM sumaba al cruzar por nombre) y mide su efecto en los cálculos del TFM. Compara también volumen y éxito en duelos aéreos y entradas | sí |
 | `notebooks/03_escudos.ipynb` | Descarga los 20 escudos, los normaliza a 128 × 128 px con el mismo margen y extrae su color dominante | con conexión a internet |
 | `notebooks/04_fotos_wikidata.ipynb` | Mide qué jugadores tienen foto en Wikidata. No descarga ninguna imagen. Fuente descartada por cobertura | con conexión a internet |
 | `notebooks/05_colores_equipacion.ipynb` | Mide los dos colores de la camiseta de cada equipo sobre la plantilla de equipación de Wikipedia y fija el color primario | sí |
+| `notebooks/06_fotos_transfermarkt.ipynb` | Empareja a los 561 jugadores con las plantillas de Transfermarkt y guarda la url de su retrato, sin descargar imágenes. Comprueba que las url responden y cumplen los límites de Tableau | **no** sin volver a descargar las plantillas |
 | `notebooks/07_retratos_iniciales.ipynb` | Genera el retrato de iniciales, en círculo, de los jugadores sin retrato de Transfermarkt | sí, después del cuaderno 01 |
 | `notebooks/08_retratos_recortados.ipynb` | Descarga los 539 retratos de Transfermarkt y los recorta en círculo centrado en la cara | **no** sin volver a descargar los retratos (el resultado está versionado) |
-| `notebooks/06_fotos_transfermarkt.ipynb` | Empareja a los 561 jugadores con las plantillas de Transfermarkt y guarda la url de su retrato, sin descargar imágenes. Comprueba que las url responden y cumplen los límites de Tableau | **no** sin volver a descargar las plantillas |
-| `notebooks/02_auditoria_cruce_eventos.ipynb` | Comprueba que el cruce por identificador reproduce las cifras de eventos publicadas en el TFM: 462 de 464 jugadores son idénticos. Identifica los dos que cambian (dos homónimos que el TFM sumaba al cruzar por nombre) y mide su efecto en los cálculos del TFM. Compara también volumen y éxito en duelos aéreos y entradas | sí |
 | `notebooks/09_tabla_tableau.ipynb` | Genera la tabla plana del panel de Tableau (`tableau/datos_tableau.csv`) y sus campos calculados (`tableau/campos_calculados.md`) | sí, después del cuaderno 01 |
 
 Entorno: Python con pandas, numpy, pyarrow, unidecode, Pillow y scikit-learn 1.9.1 (la versión con la que el cuaderno 02
@@ -320,8 +334,8 @@ rutas relativas. Las fórmulas, unidades y fuentes de cada columna están en
 
 ## Alcance y posibilidad de actualización
 
-Los datos son de la temporada 2025/26 completa, ya terminada. El panel es una
-foto de esas 38 jornadas: no se actualiza solo ni pretende hacerlo.
+Los datos son de la temporada 2025/26 completa, ya terminada. Los dos paneles
+son una foto de esas 38 jornadas: no se actualizan solos ni pretenden hacerlo.
 
 El panel de Tableau, en cambio, no está atado a esa temporada: si
 `datos_tableau.csv` se regenera con los mismos nombres de columna, la vista se
@@ -330,8 +344,8 @@ Lo que sí está atado a 2025/26 es la preparación de los datos: los ficheros d
 origen vienen del TFM, y los cuadernos llevan listas escritas a mano para esta
 temporada (nombres de equipo, cruces y posiciones confirmadas).
 
-Para llevarlo a una temporada en curso harían falta tres cosas que hoy no
-están hechas:
+Llevarlo a una temporada en curso pediría tres cosas que quedan fuera de este
+proyecto:
 
 - Automatizar la descarga de las fuentes y volcarla a un origen que Tableau
   Public pueda refrescar.
@@ -341,8 +355,3 @@ están hechas:
   equivale al 17,5 % de los minutos posibles (600 de 3.420). A mitad de
   temporada, dejarlo fijo reduciría el grupo de referencia a unos pocos
   jugadores y el percentil dejaría de significar nada.
-
-## Pendiente
-
-- **Filtros por percentil en el Buscador:** hoy filtra por puesto, equipo, edad, minutos y muestra; no por el
-  percentil de una métrica.

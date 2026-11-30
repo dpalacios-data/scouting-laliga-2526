@@ -5,8 +5,8 @@ cambia una métrica, se vuelve a ejecutar el cuaderno y este fichero cambia con 
 
 Cada bloque se pega en **Análisis → Crear campo calculado**, con el nombre que lleva encima.
 
-> **Sin probar en Tableau.** Estos campos están escritos a partir del CSV, pero no se han pegado ni ejecutado en
-> Tableau. Si alguno da error al pegarlo, hay que corregirlo aquí, en el cuaderno 09, y volver a generarlo.
+Son los campos del panel publicado, `tableau/explorador.twb`. El libro es la referencia final: si se cambia un
+campo en Tableau, hay que llevar el cambio aquí, al cuaderno 09, y volver a generar este fichero.
 
 ## Parámetros
 
@@ -207,3 +207,31 @@ END
 Es un cálculo de fila, no de tabla: compara cada jugador con la mediana de su grupo de referencia, la misma de las
 líneas, así que tampoco cambia con los filtros de edad, equipo o minutos. Quien está justo en la mediana cuenta
 como «por encima».
+
+## Color del cuadrante
+
+```
+IF ISNULL([Valor del eje X]) OR ISNULL([Valor del eje Y]) THEN "Sin dato"
+ELSEIF [Valor del eje X] >= [Mediana del eje X] AND [Valor del eje Y] >= [Mediana del eje Y]
+    THEN "Por encima en las dos"
+ELSEIF [Valor del eje X] >= [Mediana del eje X]
+    THEN "Por encima solo en el eje X"
+ELSEIF [Valor del eje Y] >= [Mediana del eje Y]
+    THEN "Por encima solo en el eje Y"
+ELSE "Por debajo en las dos"
+END
+```
+
+Es el mismo cuadrante con etiquetas fijas: va en **Color**, y así los colores no cambian al cambiar de métrica. En el
+panel: rojo `#FF4B44` por encima en las dos, ámbar `#FFC53D` solo en el eje X, azul `#4DD4FF` solo en el eje Y y gris
+`#36475A` por debajo en las dos. `Cuadrante`, con los nombres de las métricas, queda para la información emergente.
+
+## Puesto en el ranking
+
+```
+INDEX()
+```
+
+Cálculo de tabla de la hoja del ranking, ordenada por `Percentil del eje Y` de mayor a menor y filtrada de 1 a 15. Como
+es un cálculo de tabla, el tope de 15 se aplica después de la acción de selección del gráfico: un jugador elegido en
+el gráfico aparece en la tabla aunque no esté entre los 15 primeros.
