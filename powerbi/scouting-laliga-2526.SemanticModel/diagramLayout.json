@@ -59,6 +59,45 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1188.8414924578876,
+            "y": 291.24503093134507
+          },
+          "nodeIndex": "dim_metrica",
+          "nodeLineageTag": "c1a5031f-a938-465e-abc8-9c9819381eaf",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1422.8414924578876,
+            "y": 377.24503093134507
+          },
+          "nodeIndex": "hechos_ficha",
+          "nodeLineageTag": "b9f4b855-050b-4800-83dd-48e689259b8c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 904.84149245788763,
+            "y": 265.24503093134507
+          },
+          "nodeIndex": "hechos_metrica",
+          "nodeLineageTag": "4d6d6248-1db2-49bf-afa4-ad2e759aca6a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Todas las tablas",
