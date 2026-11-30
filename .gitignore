@@ -13,6 +13,10 @@ __pycache__/
 *.twbr
 *.twb~
 Backup of */
+# Tableau: carpeta que crea al desempaquetar el .twbx (se versionan el .twb y el .twbx)
+tableau/*.twb archivos/
+# Ficheros de prueba sueltos
+pruebas/
 
 # Sistema operativo y editores
 .DS_Store

@@ -47,6 +47,26 @@ a los scripts lo que haya cambiado antes de volver a ejecutarlos.
 
 ### Panel de Tableau
 
+[![Explorador de perfiles](images/tableau/explorador.png)](https://public.tableau.com/app/profile/david.palacios.peinado/viz/explorador/Exploradordeperfiles)
+
+**[Ver el panel en Tableau Public](https://public.tableau.com/app/profile/david.palacios.peinado/viz/explorador/Exploradordeperfiles)**
+
+Explorador de perfiles. Enfrenta dos métricas cualesquiera de las 21 del
+modelo, elegidas con dos parámetros, sobre los 368 jugadores con percentil
+fiable: 600 minutos o más y un puesto con grupo de comparación. Las líneas discontinuas son las medianas del puesto, calculadas con un
+LOD fijo por posición: cambian al cambiar de puesto, pero no al filtrar por
+otra cosa, porque son el grupo contra el que se midió el percentil.
+
+El color dice en qué cuadrante cae cada jugador: rojo si supera la mediana de
+su puesto en las dos métricas, ámbar o azul si solo en una, gris si en
+ninguna.
+
+A la derecha, los 15 mejores del puesto en la métrica del eje vertical, con
+retrato y escudo. Al hacer clic en un punto del gráfico la tabla se queda con
+ese jugador, esté o no entre los 15: el tope de 15 no es un filtro normal
+sino un cálculo de tabla con INDEX(), que se aplica después de la selección y
+no antes.
+
 El panel de Tableau no usa el modelo en estrella: lee una tabla plana, `tableau/datos_tableau.csv`, con una fila
 por jugador (561) y las 21 métricas en dos columnas cada una, valor y percentil. Es una sola vista, y con una tabla
 plana no hace falta montar relaciones; los nombres de columna ya son los que se ven en el panel de datos.
@@ -171,6 +191,9 @@ confirmaron a mano. Cada cruce está en `data/mapa_nombres.csv`, con el nombre d
   avisa.
 - **Sin fecha de fin de contrato:** la única fuente disponible es de la temporada siguiente.
 - **Sin Segunda División:** WhoScored no publica sus eventos.
+- Las imágenes de Tableau (retratos y escudos) se dibujan en la tabla del
+  ranking, pero no en la información emergente: ahí Tableau muestra la url
+  como texto. El tooltip del gráfico va solo con texto por eso.
 
 ## Escudos, retratos y colores
 
@@ -295,8 +318,31 @@ reproduce los modelos del TFM). Cada cuaderno se ejecuta desde la raíz del proy
 rutas relativas. Las fórmulas, unidades y fuentes de cada columna están en
 [docs/diccionario_datos.md](docs/diccionario_datos.md).
 
+## Alcance y posibilidad de actualización
+
+Los datos son de la temporada 2025/26 completa, ya terminada. El panel es una
+foto de esas 38 jornadas: no se actualiza solo ni pretende hacerlo.
+
+El panel de Tableau, en cambio, no está atado a esa temporada: si
+`datos_tableau.csv` se regenera con los mismos nombres de columna, la vista se
+recalcula sin tocar un solo campo calculado, parámetro ni elemento del diseño.
+Lo que sí está atado a 2025/26 es la preparación de los datos: los ficheros de
+origen vienen del TFM, y los cuadernos llevan listas escritas a mano para esta
+temporada (nombres de equipo, cruces y posiciones confirmadas).
+
+Para llevarlo a una temporada en curso harían falta tres cosas que hoy no
+están hechas:
+
+- Automatizar la descarga de las fuentes y volcarla a un origen que Tableau
+  Public pueda refrescar.
+- Revisar a mano los fichajes y los cambios de posición, porque el cruce de
+  nombres y la asignación de puesto no son automáticos.
+- Escalar el umbral de 600 minutos, calibrado para 38 jornadas, donde
+  equivale al 17,5 % de los minutos posibles (600 de 3.420). A mitad de
+  temporada, dejarlo fijo reduciría el grupo de referencia a unos pocos
+  jugadores y el percentil dejaría de significar nada.
+
 ## Pendiente
 
-- **Panel en Tableau:** los datos y los campos calculados están en `tableau/`; falta montar y publicar la vista.
 - **Filtros por percentil en el Buscador:** hoy filtra por puesto, equipo, edad, minutos y muestra; no por el
   percentil de una métrica.
